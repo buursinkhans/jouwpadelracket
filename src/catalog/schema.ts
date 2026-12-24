@@ -34,6 +34,8 @@ export const racketSchema = z.object({
   listPriceEur: property(z.number().positive()),
   /** Which retailers sell it, by confirmed link (see src/lib/retailers.ts). Empty until linked. */
   offers: z.array(z.object({ retailer: z.string(), url: z.string().url() })).default([]),
+  /** Shared by colour variants of one model; the advice shows each model once. */
+  model: z.string().optional(),
   available: z.boolean().default(true),
 });
 export type Racket = z.infer<typeof racketSchema>;

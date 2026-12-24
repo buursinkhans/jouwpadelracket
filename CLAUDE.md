@@ -17,7 +17,7 @@ Nederlandse, mobiele-first website die padellers helpt een passende padelracket 
 - TypeScript strict, geen `any`. Zod voor catalogus; importeer eerst `@/lib/zodSetup`.
 - Elke eigenschap is bevestigd (met bron en `lastVerifiedAt`) of onbekend. Onbekend verhoogt nooit een match.
 - Bronnen: merksite, dan winkel (`partner-shop`), dan redactie. Een racket zonder bron komt niet in de catalogus.
-- Prijs = richtprijs met bron en datum. Geen kortingsclaims, geen "beste racket", geen prestatiegaranties.
+- Prijs = richtprijs met bron en datum: de adviesprijs van het merk, nooit een actieprijs. Geen kortingsclaims, geen "beste racket", geen prestatiegaranties.
 - Adviesengine verklaarbaar: minimaal 2 zichtbare redenen; versie in `src/advice-engine/ruleSetVersion.ts`.
 - Vergoedingen spelen geen rol in de score.
 - Schrijfstijl: helder Nederlands, geen gedachtestreepjes in lopende tekst, geen uitroeptekens. Code en comments Engels.

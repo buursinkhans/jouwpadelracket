@@ -51,7 +51,7 @@ export default async function RacketPage({ params }: PageProps<'/rackets/[slug]'
           <Row label="Vorm" prop={racket.shape} format={(v: string) => v} />
           <Row label="Balans" prop={racket.balance} format={(v: string) => v} />
           <Row label="Gewicht" prop={racket.weightG} format={(v: { min: number; max: number }) => (v.min === v.max ? `${v.min} g` : `${v.min} tot ${v.max} g`)} />
-          <Row label="Richtprijs" prop={racket.listPriceEur} format={(v: number) => `€${v.toFixed(2).replace('.', ',')}`} />
+          <Row label="Richtprijs (adviesprijs)" prop={racket.listPriceEur} format={(v: number) => `€${v.toFixed(2).replace('.', ',')}`} />
         </tbody>
       </table>
       <p className="mt-4 text-sm text-slate-600">
