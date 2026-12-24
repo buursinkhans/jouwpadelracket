@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/site';
 import Link from 'next/link';
 
 export const metadata = pageMetadata({
-  title: 'Racketwijzer: welke padelracket past bij jou?',
+  title: 'Racketwijzer: welk padelracket past bij jou?',
   description: 'Drie vragen over niveau, speelstijl en budget. Je ziet rackets die een logische richting zijn, met redenen.',
   path: '/racketwijzer',
 });

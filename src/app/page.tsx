@@ -4,7 +4,7 @@ import { RACKETS } from '@/catalog/rackets';
 export default function HomePage() {
   return (
     <>
-      <h1 className="text-3xl font-bold">Vind de padelracket die bij je past</h1>
+      <h1 className="text-3xl font-bold">Vind het padelracket dat bij je past</h1>
       <p className="mt-3 max-w-prose">
         Beantwoord drie korte vragen over je niveau, speelstijl en budget. Je krijgt rackets die een logische richting
         zijn, met de redenen erbij. Winkelvergoedingen tellen niet mee.

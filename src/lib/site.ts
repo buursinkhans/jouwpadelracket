@@ -5,7 +5,7 @@ export const SITE_NAME = 'jouwpadelracket.nl';
 export const CONTACT_EMAIL = 'info@jouwpadelracket.nl';
 export const BRAND_PAYOFF = 'Eerlijk racketadvies op maat';
 
-export const DEFAULT_TITLE = 'jouwpadelracket.nl — vind de padelracket die bij je past';
+export const DEFAULT_TITLE = 'jouwpadelracket.nl — vind het padelracket dat bij je past';
 export const DEFAULT_DESCRIPTION =
   'Advies voor een padelracket die past bij niveau, speelstijl en budget. Winkelvergoedingen tellen niet mee. Per racket zie je redenen en bronnen.';
 

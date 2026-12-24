@@ -37,7 +37,11 @@ jobs:
           live=$(curl -fsS --max-time 20 https://jouwpadelracket.nl/version.txt 2>/dev/null | sed -n 1p | tr -d '[:space:]' || true)
           case "$live" in *[!0-9a-f]* | '') live='';; esac
           build=true
-          if [ "$FORCE" != "true" ] && [ -n "$live" ]; then
+          if [ "$FORCE" != "true" ] && [ -z "$live" ]; then
+            # Live version unreadable (for example while the site is behind a Netlify login): build only when
+            # main got a commit since yesterday's run, so an unreadable site never costs credits every day.
+            [ -n "$(git log -1 --since='25 hours ago' --format=%h)" ] || build=false
+          elif [ "$FORCE" != "true" ]; then
             if [ "$live" = "$head" ]; then build=false
             elif env -u INCOMING_HOOK_TITLE -u INCOMING_HOOK_URL -u DAILY_BUILD_ONLY CACHED_COMMIT_REF="$live" COMMIT_REF="$head" bash scripts/netlify-ignore.sh; then build=false
             fi

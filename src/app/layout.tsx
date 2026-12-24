@@ -16,7 +16,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="nl" className="h-full antialiased">
       <body className="flex min-h-full flex-col bg-white font-sans text-inkt">
         <header className="border-b border-slate-200">
-          <nav className="mx-auto flex max-w-4xl items-center justify-between gap-4 p-4" aria-label="Hoofdmenu">
+          <nav className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-4 gap-y-2 p-4" aria-label="Hoofdmenu">
             <Link href="/" className="font-semibold">{SITE_NAME}</Link>
             <ul className="flex gap-4 text-sm">
               <li><Link href="/racketwijzer">Racketwijzer</Link></li>
