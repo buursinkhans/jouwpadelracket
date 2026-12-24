@@ -1,0 +1,50 @@
+# Builds the site at most once a day, and only when main has changes that reach the site.
+# Needs the repository secret NETLIFY_BUILD_HOOK and DAILY_BUILD_ONLY=1 in Netlify.
+name: Geplande publicatie
+
+on:
+  schedule:
+    - cron: '23 4 * * *' # daily 04:23 UTC
+  workflow_dispatch:
+    inputs:
+      forceer:
+        description: 'Altijd bouwen'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicatie
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Bouwen als main nieuwer is dan live
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+          FORCE: ${{ inputs.forceer || false }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "Secret NETLIFY_BUILD_HOOK ontbreekt; niets gebouwd."; exit 0; fi
+          head=$(git rev-parse HEAD)
+          live=$(curl -fsS --max-time 20 https://jouwpadelracket.nl/version.txt 2>/dev/null | sed -n 1p | tr -d '[:space:]' || true)
+          case "$live" in *[!0-9a-f]* | '') live='';; esac
+          build=true
+          if [ "$FORCE" != "true" ] && [ -n "$live" ]; then
+            if [ "$live" = "$head" ]; then build=false
+            elif env -u INCOMING_HOOK_TITLE -u INCOMING_HOOK_URL -u DAILY_BUILD_ONLY CACHED_COMMIT_REF="$live" COMMIT_REF="$head" bash scripts/netlify-ignore.sh; then build=false
+            fi
+          fi
+          if [ "$build" = "true" ]; then
+            curl --fail --silent --show-error -X POST -d '{}' "$HOOK"
+            echo "Netlify bouwt de site opnieuw."
+          else
+            echo "Niets te bouwen."
+          fi
