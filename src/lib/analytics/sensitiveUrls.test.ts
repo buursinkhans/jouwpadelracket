@@ -45,7 +45,8 @@ describe('search text and shared answers stay out of the statistics', () => {
     expect(out).toBe(`a.font-semibold:href="/zoeken"nth-child="1"nth-of-type="1";ul:attr__id="lijst"`);
   });
 
-  it('still removes the answers of a shared stick or shoe advice, also inside a chain', () => {
+  it('removes the answers from the wizard address, also inside a chain', () => {
+    expect(withoutPrivateQuery(`${SITE}/racketwijzer?niveau=beginner&stijl=controle`)).toBe(`${SITE}/racketwijzer`);
     expect(withoutPrivateQuery(`${SITE}/racketwijzer/advies?a=${TERM}`)).toBe(`${SITE}/racketwijzer/advies`);
     expect(withoutPrivateQuery(`${SITE}/racketwijzer/advies?a=${TERM}`)).toBe(`${SITE}/racketwijzer/advies`);
     expect(withoutPrivateQuery(`a:href="/racketwijzer/advies?a=${TERM}"nth-child="2"`)).toBe('a:href="/racketwijzer/advies"nth-child="2"');
@@ -62,7 +63,6 @@ describe('search text and shared answers stay out of the statistics', () => {
       `${SITE}/rackets?lengte=36.5&carbon=tot-30&groep=junior#alle-veldsticks`,
       `${SITE}/rackets?wie=junior&type=zaal`,
       `${SITE}/?utm_source=instagram&utm_medium=social&utm_campaign=zaal`,
-      `${SITE}/racketwijzer?snel&voor=kind`,
       `${SITE}/interesse?source=algemeen`,
       'https://www.google.com/',
       `${SITE}/kennis/padelracket-kiezen`,

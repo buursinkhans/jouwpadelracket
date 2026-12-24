@@ -5,6 +5,7 @@ Nederlandse, mobiele-first website die padellers helpt een passende padelracket 
 (repository `buursinkhans/jouwhockeystick`), met eigen catalogus, adviesregels en domein. Kernwaarden: helder, eerlijk, verifieerbaar.
 
 ## Scope (validatie-MVP)
+- Geen interesseformulier bij de start (besluit eigenaar 2026-12-24). Werk `src/content/privacy.ts` bij als analytics, formulieren, winkellinks of hosting veranderen.
 - Geen checkout, winkelmand of betaling. De site verwijst door naar partnerwinkels; de winkel is de verkoper.
 - Winkels staan in `src/lib/retailers.ts`. Een winkel krijgt pas een knop als het programma voor **deze** site is goedgekeurd
   (`approvedForThisSite`) en de koppeling zeker is. Nooit fictieve trackingparameters.
