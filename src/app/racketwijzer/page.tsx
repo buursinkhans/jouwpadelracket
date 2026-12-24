@@ -55,7 +55,8 @@ export default async function RacketwijzerPage({ searchParams }: PageProps<'/rac
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-xs text-slate-600">Regelset {advice.ruleSetVersion}. Dit advies is een richting, geen garantie.</p>
+          <p className="mt-4 text-xs text-slate-600">We rekenen met de richtprijs: de adviesprijs van het merk. In de winkel kan de prijs anders zijn. Bij een gelijke
+            score staat de lagere richtprijs eerst. Regelset {advice.ruleSetVersion}. Dit advies is een richting, geen garantie.</p>
         </section>
       )}
     </>

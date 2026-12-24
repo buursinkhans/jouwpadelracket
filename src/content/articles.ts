@@ -14,8 +14,13 @@ export type Article = {
 };
 
 const NOX_X_HERO = { label: 'NOX X-Hero White, productpagina van het merk', url: 'https://noxsport.com/en/products/pala-x-hero-white' };
-const HEAD_EXTREME_PRO = { label: 'HEAD Extreme Pro 2026, productpagina van het merk', url: 'https://www.head.com/en_SK/product/extreme-pro-2026-223126' };
+const HEAD_EXTREME_PRO = { label: 'HEAD Extreme Pro 2026, productpagina van het merk', url: 'https://www.head.com/nl_NL/product/extreme-pro-2026-223126' };
 const ADIDAS_ARROW = { label: 'adidas Arrow Hit 2027, productpagina van het merk', url: 'https://allforpadel.com/en/padel-rackets/7866-padel-racket-adidas-arrow-hit-2027-8435739409893.html' };
+
+const FIP_RULES = { label: 'Internationale Padelfederatie (FIP), Rules of Padel, geldig vanaf 1 januari 2026', url: 'https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf' };
+const NOX_AT10 = { label: 'NOX AT10 Genius 18K Alum 2026, productpagina van het merk', url: 'https://noxsport.com/en/products/pala-at10-genius-18k-alum-2026-by-agustin-tapia' };
+const HEAD_TEAM = { label: 'HEAD Radical Team 2026, productpagina van het merk', url: 'https://www.head.com/nl_NL/product/radical-team-2026-222056' };
+const ADIDAS_METALBONE = { label: 'adidas Metalbone 2027, productpagina van het merk', url: 'https://www.adidas.nl/metalbone-2027-racket/KN0896.html' };
 
 export const ARTICLES: readonly Article[] = [
   {
@@ -60,6 +65,36 @@ export const ARTICLES: readonly Article[] = [
       { heading: 'Gewichtjes', paragraphs: ['Sommige modellen hebben een systeem met losse gewichtjes, waarmee je gewicht en balans kunt aanpassen. Het opgegeven basisgewicht is dan exclusief die gewichtjes.'] },
     ],
     sources: [HEAD_EXTREME_PRO, ADIDAS_ARROW],
+  },
+  {
+    slug: 'wat-kost-een-padelracket',
+    title: 'Wat kost een padelracket?',
+    description: 'Adviesprijzen van padelrackets in onze catalogus, van instapmodel tot topmodel, en waar je op let.',
+    published: '2026-12-24',
+    updated: '2026-12-24',
+    intro:
+      'In onze catalogus lopen de adviesprijzen van ongeveer 65 euro tot 400 euro. Voor een eerste racket hoef je niet bovenin te zoeken. Wat je nodig hebt hangt vooral af van hoe vaak je speelt en hoe goed je de bal al raakt. In de winkel kan de prijs anders zijn dan de adviesprijs.',
+    sections: [
+      { heading: 'Instap', paragraphs: ['De goedkoopste rackets in onze catalogus zijn de X-Hero en X-Zero van NOX, met een adviesprijs van 64,99 euro. Ze hebben een ronde vorm.'] },
+      { heading: 'Daartussen', paragraphs: ['Tussen ongeveer 125 en 300 euro vind je onder meer de Equation van NOX, de Radical van HEAD en een aantal Metalbone-varianten van adidas. Hier verschillen vorm en balans duidelijk, dus kijk eerst wat bij je speelstijl past.'] },
+      { heading: 'Topmodellen', paragraphs: ['De modellen die merken rond hun profspelers zetten, hebben vaak een adviesprijs tussen 340 en 400 euro. Een hogere prijs zegt niet dat een racket bij jou past.'] },
+    ],
+    sources: [NOX_X_HERO, HEAD_TEAM, NOX_AT10, ADIDAS_METALBONE],
+  },
+  {
+    slug: 'regels-padelracket',
+    title: 'Aan welke regels moet een padelracket voldoen?',
+    description: 'Maximale maten, gaten en het verplichte polskoord volgens de spelregels van de internationale padelfederatie.',
+    published: '2026-12-24',
+    updated: '2026-12-24',
+    intro:
+      'Een padelracket mag volgens de spelregels van de FIP hooguit 45,5 centimeter lang, 26 centimeter breed en 38 millimeter dik zijn. Het slagvlak heeft ronde gaten en aan het handvat zit een polskoord dat je verplicht om je pols draagt. Snaren heeft een padelracket niet.',
+    sections: [
+      { heading: 'Maten', paragraphs: ['De lengte van 45,5 centimeter is inclusief handvat. Het handvat zelf is hooguit 20 centimeter lang. Bij het meten van de dikte geldt een marge van 2,5 procent.'] },
+      { heading: 'Gaten en oppervlak', paragraphs: ['In het midden van het blad zijn de gaten rond, met een doorsnede van 9 tot 13 millimeter. Aan de rand mogen ze groter zijn of een andere vorm hebben. Het slagvlak is vlak en mag glad of ruw zijn.'] },
+      { heading: 'Polskoord', paragraphs: ['Het koord is niet rekbaar en hooguit 35 centimeter lang. Controleer voor het spelen of het nog heel is en goed vastzit.'] },
+    ],
+    sources: [FIP_RULES],
   },
 ];
 
