@@ -30,7 +30,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           <p className="mx-auto max-w-4xl">
             jouwpadelracket.nl verkoopt zelf niets: kopen gaat bij de partnerwinkel, de winkel is de verkoper. Voor een
             aankoop via een partnerlink krijgt deze site een vergoeding; die telt niet mee in het advies. Vragen:{' '}
-            <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+            <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.{' '}
+            <Link className="underline" href="/privacy">Privacyverklaring</Link>
           </p>
         </footer>
       </body>

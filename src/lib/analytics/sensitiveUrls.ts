@@ -16,7 +16,7 @@
 const END = `[^#\\s"'<>]`;
 
 /** Pages whose whole query is private: the search page, and a shared stick or shoe advice. */
-const PRIVATE_QUERY = new RegExp(`(\\/(?:zoeken|racketwijzer\\/advies))\\?${END}*`, 'g');
+const PRIVATE_QUERY = new RegExp(`(\\/(?:zoeken|racketwijzer(?:\\/advies)?))\\?${END}*`, 'g');
 
 /** A search-like parameter on any other address, kept out as a safety net. */
 const SEARCH_PARAM = new RegExp(`([?&])(?:q|query|search|zoek|zoekterm|zoekopdracht)=${END.replace(']', '&]')}*(&?)`, 'gi');

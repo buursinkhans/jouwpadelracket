@@ -11,5 +11,5 @@ en beveiligingscontrole. Er is nog geen partnerwinkel actief.
 2. PostHog: eigen project (EU) en `NEXT_PUBLIC_POSTHOG_KEY` in Netlify.
 3. Partnerprogramma's voor dit domein aanvragen; daarna de winkels activeren.
 4. Catalogus verbreden met meer merken, prijsblok "Waar te koop" toevoegen.
-5. Privacytekst en colofon, interesseformulier, kennisartikelen.
+5. Colofon en meer kennisartikelen. Privacytekst staat als concept op /privacy. Geen interesseformulier bij de start.
 6. Wekelijkse beveiligingscontrole aanzetten in `.github/workflows/security.yml` zodra de site live is.
