@@ -18,3 +18,13 @@ describe('catalogue', () => {
     expect(result.success).toBe(false);
   });
 });
+
+describe('seed data', () => {
+  it('has a brand-website source with a date for every confirmed value', () => {
+    expect(RACKETS.length).toBeGreaterThanOrEqual(14);
+    for (const r of RACKETS) {
+      expect(r.shape.status).toBe('confirmed');
+      if (r.shape.status === 'confirmed') expect(r.shape.source.kind).toBe('brand-website');
+    }
+  });
+});

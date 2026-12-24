@@ -24,7 +24,7 @@ describe('hard filters', () => {
 describe('advise', () => {
   it('gives at least two reasons and the rule set version', () => {
     const result = advise([fixture()], { level: 'gevorderd', style: 'allround' });
-    expect(result.ruleSetVersion).toBe('racket-v0.1');
+    expect(result.ruleSetVersion).toBe('racket-v0.2');
     expect(result.results).toHaveLength(1);
     expect(result.results[0]?.reasons.length).toBeGreaterThanOrEqual(2);
   });
@@ -40,6 +40,12 @@ describe('advise', () => {
     const result = advise([fixture()], { level: 'gevorderd', style: 'allround', maxBudgetEur: 50 });
     expect(result.results).toHaveLength(0);
     expect(result.note).toMatch(/versoepelen geen voorwaarden/);
+  });
+
+  it('gives a beginner a light round racket with two reasons', () => {
+    const light = fixture({ shape: confirmed('rond'), balance: unknown, weightG: confirmed({ min: 350, max: 360 }) });
+    const result = advise([light], { level: 'beginner', style: 'allround' });
+    expect(result.results[0]?.reasons.map((r) => r.code)).toEqual(['shape-suits-level', 'weight-moderate']);
   });
 
   it('ranks the better style match first and breaks ties by slug', () => {

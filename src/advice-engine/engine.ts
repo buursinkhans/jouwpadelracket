@@ -40,6 +40,10 @@ export function scoreRacket(racket: Racket, answers: Answers): Scored {
     score += 1;
     reasons.push({ code: 'shape-suits-level', text: 'Deze vorm is gemakkelijker te spelen voor wie net begint.' });
   }
+  if (answers.level === 'beginner' && racket.weightG.status === 'confirmed' && racket.weightG.value.max <= 365) {
+    score += 1;
+    reasons.push({ code: 'weight-moderate', text: 'Met hooguit 365 gram is het een licht tot gemiddeld racket, wat voor een beginner vaak prettig is.' });
+  }
   if (
     answers.maxBudgetEur !== undefined &&
     racket.listPriceEur.status === 'confirmed' &&

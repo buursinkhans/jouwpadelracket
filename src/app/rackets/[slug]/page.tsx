@@ -20,11 +20,20 @@ export async function generateMetadata({ params }: PageProps<'/rackets/[slug]'>)
   });
 }
 
-function Row({ label, prop, format }: { label: string; prop: Racket['shape'] | Racket['balance'] | Racket['modelYear'] | Racket['listPriceEur']; format: (v: never) => string }) {
+type AnyProp = Racket['shape'] | Racket['balance'] | Racket['modelYear'] | Racket['weightG'] | Racket['listPriceEur'];
+
+function Row({ label, prop, format }: { label: string; prop: AnyProp; format: (v: never) => string }) {
   return (
     <tr>
       <th className="py-1 pr-4 text-left font-medium">{label}</th>
-      <td>{prop.status === 'confirmed' ? format(prop.value as never) : 'Onbekend'}</td>
+      <td className="pr-4">{prop.status === 'confirmed' ? format(prop.value as never) : 'Onbekend'}</td>
+      <td className="text-slate-600">
+        {prop.status === 'confirmed' && (
+          <a className="underline" href={prop.source.url} rel="nofollow noopener" target="_blank">
+            Bron: merksite, {prop.source.lastVerifiedAt}
+          </a>
+        )}
+      </td>
     </tr>
   );
 }
@@ -41,7 +50,8 @@ export default async function RacketPage({ params }: PageProps<'/rackets/[slug]'
           <Row label="Modeljaar" prop={racket.modelYear} format={(v: number) => String(v)} />
           <Row label="Vorm" prop={racket.shape} format={(v: string) => v} />
           <Row label="Balans" prop={racket.balance} format={(v: string) => v} />
-          <Row label="Richtprijs" prop={racket.listPriceEur} format={(v: number) => `€${v}`} />
+          <Row label="Gewicht" prop={racket.weightG} format={(v: { min: number; max: number }) => (v.min === v.max ? `${v.min} g` : `${v.min} tot ${v.max} g`)} />
+          <Row label="Richtprijs" prop={racket.listPriceEur} format={(v: number) => `€${v.toFixed(2).replace('.', ',')}`} />
         </tbody>
       </table>
       <p className="mt-4 text-sm text-slate-600">
