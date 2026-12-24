@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+
+:root {
+  --color-inkt: #0f2a3d;
+  --color-accent: #0a7e6b;
+}
+@theme inline {
+  --color-inkt: var(--color-inkt);
+  --color-accent: var(--color-accent);
+}
+body { color: var(--color-inkt); }
