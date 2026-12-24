@@ -7,6 +7,9 @@ const SECURITY_HEADERS = [
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
+  // Keep the site out of search engines until launch: the temporary Netlify address is public. Set SITE_LIVE=1
+  // in Netlify (and redeploy) once jouwpadelracket.nl is ready to be indexed.
+  ...(process.env.SITE_LIVE === '1' ? [] : [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]),
 ];
 
 const nextConfig: NextConfig = {
