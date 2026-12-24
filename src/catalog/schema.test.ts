@@ -21,7 +21,7 @@ describe('catalogue', () => {
 
 describe('seed data', () => {
   it('has a brand-website source with a date for every confirmed value', () => {
-    expect(RACKETS.length).toBeGreaterThanOrEqual(14);
+    expect(RACKETS.length).toBeGreaterThanOrEqual(28);
     for (const r of RACKETS) {
       expect(r.shape.status).toBe('confirmed');
       if (r.shape.status === 'confirmed') expect(r.shape.source.kind).toBe('brand-website');

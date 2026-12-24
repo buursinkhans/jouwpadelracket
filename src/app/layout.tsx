@@ -21,6 +21,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             <ul className="flex gap-4 text-sm">
               <li><Link href="/racketwijzer">Racketwijzer</Link></li>
               <li><Link href="/rackets">Rackets</Link></li>
+              <li><Link href="/kennis">Kennis</Link></li>
             </ul>
           </nav>
         </header>
