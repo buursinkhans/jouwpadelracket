@@ -5,8 +5,8 @@ export const metadata = pageMetadata({ title: PRIVACY.title, description: PRIVAC
 
 export default function PrivacyPage() {
   return (
-    <div className="max-w-prose">
-      <h1 className="text-2xl font-bold">{PRIVACY.title}</h1>
+    <div className="mx-auto max-w-prose px-4 pt-8">
+      <h1 className="text-4xl">{PRIVACY.title}</h1>
       <p className="mt-1 text-sm text-slate-600">
         Versie {PRIVACY.version}, laatst gewijzigd op <time dateTime={PRIVACY.updatedAt}>24-12-2026</time>
       </p>

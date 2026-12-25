@@ -1,5 +1,7 @@
-import Link from 'next/link';
+import { PageHeader } from '@/components/PageHeader';
+import { RacketCard } from '@/components/RacketCard';
 import { RACKETS } from '@/catalog/rackets';
+import { SHAPES, type Racket } from '@/catalog/schema';
 import { pageMetadata } from '@/lib/site';
 
 export const metadata = pageMetadata({
@@ -8,21 +10,36 @@ export const metadata = pageMetadata({
   path: '/rackets',
 });
 
+const TITLES = { rond: 'Ronde rackets', druppel: 'Druppelvormige rackets', diamant: 'Diamantvormige rackets' } as const;
+const price = (r: Racket) => (r.listPriceEur.status === 'confirmed' ? r.listPriceEur.value : Number.MAX_SAFE_INTEGER);
+
 export default function RacketsPage() {
+  const groups = SHAPES.map((shape) => ({
+    shape,
+    rackets: RACKETS.filter((r) => r.shape.status === 'confirmed' && r.shape.value === shape).sort((a, b) => price(a) - price(b)),
+  })).filter((g) => g.rackets.length > 0);
   return (
     <>
-      <h1 className="text-2xl font-bold">Padelrackets</h1>
-      {RACKETS.length === 0 ? (
-        <p className="mt-4">De catalogus is nog leeg. Rackets komen erin zodra de gegevens bij de bron zijn gecontroleerd.</p>
-      ) : (
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-          {RACKETS.map((r) => (
-            <li key={r.slug} className="rounded border border-slate-200 p-3">
-              <Link href={`/rackets/${r.slug}`} className="font-medium underline">{r.brand} {r.name}</Link>
-            </li>
-          ))}
-        </ul>
-      )}
+      <PageHeader eyebrow="Catalogus" title="Padelrackets vergelijken">
+        <p>{RACKETS.length} rackets, per vorm van laag naar hoog op richtprijs. Dat is de adviesprijs van het merk.</p>
+      </PageHeader>
+      <nav className="wrap mt-2 flex flex-wrap gap-2" aria-label="Kies een vorm">
+        {groups.map((g) => (
+          <a key={g.shape} href={`#${g.shape}`} className="rounded-full border border-rand px-4 py-2 text-sm font-semibold capitalize">
+            {g.shape} ({g.rackets.length})
+          </a>
+        ))}
+      </nav>
+      {groups.map((g) => (
+        <section key={g.shape} id={g.shape} className="wrap mt-10">
+          <h2 className="text-2xl">{TITLES[g.shape]}</h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {g.rackets.map((r) => (
+              <li key={r.slug}><RacketCard racket={r} /></li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </>
   );
 }
