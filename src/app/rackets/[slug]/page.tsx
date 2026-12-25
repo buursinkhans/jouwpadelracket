@@ -1,6 +1,9 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getRacket, RACKETS } from '@/catalog/rackets';
-import type { Racket } from '@/catalog/schema';
+import type { Source } from '@/catalog/schema';
+import { RacketShape } from '@/components/RacketShape';
+import { formatDate, formatEur } from '@/lib/format';
 import { pageMetadata } from '@/lib/site';
 
 export const dynamicParams = false;
@@ -20,21 +23,19 @@ export async function generateMetadata({ params }: PageProps<'/rackets/[slug]'>)
   });
 }
 
-type AnyProp = Racket['shape'] | Racket['balance'] | Racket['modelYear'] | Racket['weightG'] | Racket['listPriceEur'];
-
-function Row({ label, prop, format }: { label: string; prop: AnyProp; format: (v: never) => string }) {
+function Row({ label, value, source }: { label: string; value: string | null; source?: Source }) {
   return (
-    <tr>
-      <th className="py-1 pr-4 text-left font-medium">{label}</th>
-      <td className="pr-4">{prop.status === 'confirmed' ? format(prop.value as never) : 'Onbekend'}</td>
-      <td className="text-slate-600">
-        {prop.status === 'confirmed' && (
-          <a className="underline" href={prop.source.url} rel="nofollow noopener" target="_blank">
-            Bron: merksite, {prop.source.lastVerifiedAt}
+    <div className="border-b border-rand py-3 last:border-0">
+      <dt className="text-sm text-lijngrijs">{label}</dt>
+      <dd className="font-semibold">{value ?? 'Onbekend'}</dd>
+      {source && (
+        <dd className="text-xs">
+          <a className="text-lijngrijs underline" href={source.url} rel="nofollow noopener" target="_blank">
+            Bron: merksite, {formatDate(source.lastVerifiedAt)}
           </a>
-        )}
-      </td>
-    </tr>
+        </dd>
+      )}
+    </div>
   );
 }
 
@@ -42,21 +43,32 @@ export default async function RacketPage({ params }: PageProps<'/rackets/[slug]'
   const { slug } = await params;
   const racket = getRacket(slug);
   if (!racket) notFound();
+  const { modelYear, shape, balance, weightG, listPriceEur } = racket;
+  const weight = weightG.status === 'confirmed' ? weightG.value : null;
   return (
-    <>
-      <h1 className="text-2xl font-bold">{racket.brand} {racket.name}</h1>
-      <table className="mt-4 text-sm">
-        <tbody>
-          <Row label="Modeljaar" prop={racket.modelYear} format={(v: number) => String(v)} />
-          <Row label="Vorm" prop={racket.shape} format={(v: string) => v} />
-          <Row label="Balans" prop={racket.balance} format={(v: string) => v} />
-          <Row label="Gewicht" prop={racket.weightG} format={(v: { min: number; max: number }) => (v.min === v.max ? `${v.min} g` : `${v.min} tot ${v.max} g`)} />
-          <Row label="Richtprijs (adviesprijs)" prop={racket.listPriceEur} format={(v: number) => `€${v.toFixed(2).replace('.', ',')}`} />
-        </tbody>
-      </table>
-      <p className="mt-4 text-sm text-slate-600">
-        Elke eigenschap is bevestigd met een bron of staat als onbekend. Waar te koop volgt zodra de partnerwinkels voor deze site zijn goedgekeurd.
+    <div className="wrap pt-6">
+      <nav aria-label="Kruimelpad" className="text-sm text-lijngrijs">
+        <Link href="/">Home</Link> › <Link href="/rackets">Rackets</Link>
+      </nav>
+      <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-lijngrijs">{racket.brand}</p>
+      <h1 className="text-4xl">{racket.name}</h1>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        <figure className="card bg-mist p-6">
+          <RacketShape shape={shape.status === 'confirmed' ? shape.value : null} className="mx-auto h-52 w-auto" />
+          <figcaption className="mt-2 text-center text-xs text-lijngrijs">Schematische tekening van de vorm, geen productfoto</figcaption>
+        </figure>
+        <dl className="card px-5 py-2">
+          <Row label="Richtprijs (adviesprijs)" value={listPriceEur.status === 'confirmed' ? formatEur(listPriceEur.value) : null} source={listPriceEur.status === 'confirmed' ? listPriceEur.source : undefined} />
+          <Row label="Vorm" value={shape.status === 'confirmed' ? shape.value : null} source={shape.status === 'confirmed' ? shape.source : undefined} />
+          <Row label="Balans" value={balance.status === 'confirmed' ? balance.value : null} source={balance.status === 'confirmed' ? balance.source : undefined} />
+          <Row label="Gewicht" value={weight ? (weight.min === weight.max ? `${weight.min} g` : `${weight.min} tot ${weight.max} g`) : null} source={weightG.status === 'confirmed' ? weightG.source : undefined} />
+          <Row label="Modeljaar" value={modelYear.status === 'confirmed' ? String(modelYear.value) : null} source={modelYear.status === 'confirmed' ? modelYear.source : undefined} />
+        </dl>
+      </div>
+      <p className="mt-6 text-sm text-lijngrijs">Waar te koop volgt zodra de partnerwinkels voor deze site zijn goedgekeurd.</p>
+      <p className="mt-4">
+        <Link href="/racketwijzer" className="btn bg-bal hover:bg-bal-donker">Past dit bij mij? Doe de racketwijzer</Link>
       </p>
-    </>
+    </div>
   );
 }

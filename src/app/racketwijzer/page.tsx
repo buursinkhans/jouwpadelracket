@@ -1,9 +1,10 @@
 import { RACKETS } from '@/catalog/rackets';
 import { advise } from '@/advice-engine/engine';
 import { parseAnswers } from '@/advice-engine/answers';
+import { PageHeader } from '@/components/PageHeader';
+import { RacketCard } from '@/components/RacketCard';
 import { TrackOnMount } from '@/components/TrackOnMount';
 import { pageMetadata } from '@/lib/site';
-import Link from 'next/link';
 
 export const metadata = pageMetadata({
   title: 'Racketwijzer: welk padelracket past bij jou?',
@@ -11,52 +12,81 @@ export const metadata = pageMetadata({
   path: '/racketwijzer',
 });
 
+const LEVEL_OPTIONS = [
+  { value: 'beginner', label: 'Beginner' },
+  { value: 'gevorderd', label: 'Gevorderd' },
+  { value: 'wedstrijd', label: 'Wedstrijdspeler' },
+];
+const STYLE_OPTIONS = [
+  { value: 'controle', label: 'Controle en plaatsen' },
+  { value: 'allround', label: 'Allround' },
+  { value: 'kracht', label: 'Kracht en smash' },
+];
+
+function Choices({ legend, name, options, selected }: { legend: string; name: string; options: { value: string; label: string }[]; selected: string }) {
+  return (
+    <fieldset>
+      <legend className="font-heading font-bold">{legend}</legend>
+      <div className="mt-2 grid gap-2 sm:grid-cols-3">
+        {options.map((o) => (
+          <label key={o.value} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-2xl border border-rand bg-white px-4 has-[:checked]:border-court has-[:checked]:bg-mist has-[:checked]:font-semibold">
+            <input type="radio" name={name} value={o.value} defaultChecked={o.value === selected} className="size-4 accent-court" />
+            {o.label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
 export default async function RacketwijzerPage({ searchParams }: PageProps<'/racketwijzer'>) {
   const answers = parseAnswers(await searchParams);
   const advice = answers ? advise(RACKETS, answers) : null;
   return (
     <>
-      <h1 className="text-2xl font-bold">Racketwijzer</h1>
+      <PageHeader eyebrow="Drie vragen" title="Racketwijzer">
+        <p>Je krijgt hooguit vijf rackets, met bij elk de redenen.</p>
+      </PageHeader>
       {!advice && <TrackOnMount event={{ name: 'quiz_start', source: 'racketwijzer' }} />}
       {advice && (
         <TrackOnMount event={{ name: 'quiz_complete', ruleSetVersion: advice.ruleSetVersion, resultCount: advice.results.length }} />
       )}
-      <form method="get" className="mt-4 grid max-w-sm gap-3">
-        <label className="grid gap-1">Niveau
-          <select name="niveau" defaultValue={answers?.level ?? 'beginner'} className="rounded border p-2">
-            <option value="beginner">Beginner</option>
-            <option value="gevorderd">Gevorderd</option>
-            <option value="wedstrijd">Wedstrijdspeler</option>
-          </select>
-        </label>
-        <label className="grid gap-1">Speelstijl
-          <select name="stijl" defaultValue={answers?.style ?? 'allround'} className="rounded border p-2">
-            <option value="controle">Controle en plaatsen</option>
-            <option value="allround">Allround</option>
-            <option value="kracht">Kracht en smash</option>
-          </select>
-        </label>
-        <label className="grid gap-1">Maximaal budget in euro (optioneel)
-          <input name="budget" type="number" min="30" max="1999" defaultValue={answers?.maxBudgetEur} className="rounded border p-2" />
-        </label>
-        <button className="rounded bg-accent px-4 py-2 font-medium text-white">Toon advies</button>
-      </form>
+      <div className="wrap mt-4">
+        {/* The action jumps to the result, which sits below the fold on a phone. */}
+        <form method="get" action="/racketwijzer#advies" className="card grid gap-5 p-5">
+          <Choices legend="Wat is je niveau?" name="niveau" options={LEVEL_OPTIONS} selected={answers?.level ?? 'beginner'} />
+          <Choices legend="Hoe speel je het liefst?" name="stijl" options={STYLE_OPTIONS} selected={answers?.style ?? 'allround'} />
+          <label className="grid gap-2 font-heading font-bold">
+            Maximaal budget in euro (optioneel)
+            <input name="budget" type="number" inputMode="numeric" min="30" max="1999" defaultValue={answers?.maxBudgetEur} className="min-h-12 rounded-2xl border border-rand px-4 font-sans font-normal sm:max-w-xs" />
+          </label>
+          <button className="btn cursor-pointer bg-bal hover:bg-bal-donker">Toon advies</button>
+        </form>
+      </div>
       {advice && (
-        <section className="mt-8" aria-live="polite">
-          <h2 className="text-xl font-semibold">Jouw advies</h2>
-          {advice.note && <p className="mt-2">{advice.note}</p>}
-          <ul className="mt-3 grid gap-3">
+        <section id="advies" className="wrap mt-8" aria-live="polite">
+          <h2 className="text-2xl">Jouw advies</h2>
+          {advice.note && <p className="card mt-3 p-4">{advice.note}</p>}
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {advice.results.map(({ racket, reasons }) => (
-              <li key={racket.slug} className="rounded border border-slate-200 p-3">
-                <Link className="font-medium underline" href={`/rackets/${racket.slug}`}>{racket.brand} {racket.name}</Link>
-                <ul className="mt-1 list-disc pl-5 text-sm">
-                  {reasons.map((r) => <li key={r.code}>{r.text}</li>)}
-                </ul>
+              <li key={racket.slug}>
+                <RacketCard racket={racket}>
+                  <span className="mt-3 block border-t border-rand pt-3 text-sm">
+                    {reasons.map((r) => (
+                      <span key={r.code} className="flex gap-2">
+                        <span aria-hidden="true" className="text-court">✓</span>
+                        <span>{r.text}</span>
+                      </span>
+                    ))}
+                  </span>
+                </RacketCard>
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-xs text-slate-600">We rekenen met de richtprijs: de adviesprijs van het merk. In de winkel kan de prijs anders zijn. Bij een gelijke
-            score staat de lagere richtprijs eerst. Regelset {advice.ruleSetVersion}. Dit advies is een richting, geen garantie.</p>
+          <p className="mt-4 text-xs text-lijngrijs">
+            We rekenen met de richtprijs: de adviesprijs van het merk. In de winkel kan de prijs anders zijn. Bij een gelijke
+            score staat de lagere richtprijs eerst. Regelset {advice.ruleSetVersion}. Dit advies is een richting, geen garantie.
+          </p>
         </section>
       )}
     </>

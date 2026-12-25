@@ -1,11 +1,125 @@
 @import 'tailwindcss';
 
-:root {
-  --color-inkt: #0f2a3d;
-  --color-accent: #0a7e6b;
+/*
+ * Brand tokens. Same structure as jouwhockeystick.nl (fonts, cards, eyebrow, buttons) with an own court palette.
+ * Colours in components come only from these tokens.
+ */
+@theme {
+  --color-court: #0b5c66;
+  --color-court-donker: #08454d;
+  --color-inkt: #0d1b2e;
+  --color-bal: #d8f24b;
+  --color-bal-donker: #c6e32e;
+  --color-mist: #f4f8f7;
+  --color-rand: #d6e3e1;
+  --color-lijngrijs: #566a70;
+  --shadow-card: 0 1px 2px rgb(13 27 46 / 0.04), 0 4px 16px -6px rgb(13 27 46 / 0.08);
+  --shadow-card-hover: 0 2px 4px rgb(13 27 46 / 0.05), 0 14px 32px -12px rgb(13 27 46 / 0.18);
 }
 @theme inline {
-  --color-inkt: var(--color-inkt);
-  --color-accent: var(--color-accent);
+  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), system-ui, sans-serif;
 }
-body { color: var(--color-inkt); }
+
+@utility card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-rand);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+/* A card that is one big link: lifts a little when pointed at or focused. */
+@utility card-link {
+  transition:
+    box-shadow 160ms ease,
+    transform 160ms ease;
+  &:hover,
+  &:focus-visible {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover,
+    &:focus-visible {
+      transform: none;
+    }
+  }
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-court);
+  &::before {
+    content: '';
+    width: 1.25rem;
+    height: 3px;
+    border-radius: 9999px;
+    background-color: var(--color-court);
+  }
+}
+
+@utility lead {
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  color: color-mix(in oklab, var(--color-inkt) 80%, transparent);
+}
+
+@utility btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+}
+
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 64rem;
+  padding-inline: 1rem;
+  @media (min-width: 640px) {
+    padding-inline: 1.5rem;
+  }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+  h1 {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  h2 {
+    font-weight: 750;
+    letter-spacing: -0.022em;
+    line-height: 1.15;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  body {
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  html {
+    scroll-padding-top: 8rem;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-court);
+    outline-offset: 2px;
+  }
+}
