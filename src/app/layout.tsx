@@ -10,6 +10,7 @@ const instrumentSans = Instrument_Sans({ subsets: ['latin'], variable: '--font-i
 
 const NAV = [
   { href: '/rackets', label: 'Rackets' },
+  { href: '/vergelijk', label: 'Vergelijken' },
   { href: '/kennis', label: 'Kennisbank' },
 ];
 
@@ -59,7 +60,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             <ul className="grid content-start gap-2">
               <li><Link href="/racketwijzer">Racketwijzer</Link></li>
               <li><Link href="/rackets">Alle rackets</Link></li>
+              <li><Link href="/vergelijk">Rackets vergelijken</Link></li>
               <li><Link href="/kennis">Kennisbank</Link></li>
+              <li><Link href="/zo-werkt-ons-advies">Zo werkt ons advies</Link></li>
               <li><Link href="/privacy">Privacyverklaring</Link></li>
               <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
             </ul>

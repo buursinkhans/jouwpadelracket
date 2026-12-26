@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "feed:import": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/feed-import.ts",
     "security:check": "node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/security-check.ts"
   },
   "dependencies": {

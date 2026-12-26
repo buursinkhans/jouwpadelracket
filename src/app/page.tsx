@@ -80,6 +80,9 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
+          <p className="mt-5">
+            <Link href="/zo-werkt-ons-advies" className="font-semibold text-court underline">Lees alle regels van het advies</Link>
+          </p>
         </div>
       </section>
 
