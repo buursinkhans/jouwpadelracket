@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getRacket, RACKETS } from '@/catalog/rackets';
 import type { Source } from '@/catalog/schema';
 import { RacketShape } from '@/components/RacketShape';
+import { WhereToBuy } from '@/components/WhereToBuy';
 import { formatDate, formatEur } from '@/lib/format';
 import { pageMetadata } from '@/lib/site';
 
@@ -65,10 +66,11 @@ export default async function RacketPage({ params }: PageProps<'/rackets/[slug]'
           <Row label="Modeljaar" value={modelYear.status === 'confirmed' ? String(modelYear.value) : null} source={modelYear.status === 'confirmed' ? modelYear.source : undefined} />
         </dl>
       </div>
-      <p className="mt-6 text-sm text-lijngrijs">Waar te koop volgt zodra de partnerwinkels voor deze site zijn goedgekeurd.</p>
-      <p className="mt-4">
+      <WhereToBuy slug={racket.slug} />
+      <div className="mt-4 grid gap-3 sm:flex">
         <Link href="/racketwijzer" className="btn bg-bal hover:bg-bal-donker">Past dit bij mij? Doe de racketwijzer</Link>
-      </p>
+        <Link href={`/vergelijk?a=${racket.slug}`} className="btn border border-rand">Vergelijk dit racket</Link>
+      </div>
     </div>
   );
 }

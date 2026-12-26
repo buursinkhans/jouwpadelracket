@@ -13,3 +13,13 @@ en beveiligingscontrole. Er is nog geen partnerwinkel actief.
 4. Catalogus verbreden met meer merken, prijsblok "Waar te koop" toevoegen.
 5. Colofon en meer kennisartikelen. Privacytekst staat als concept op /privacy. Geen interesseformulier bij de start.
 6. Wekelijkse beveiligingscontrole aanzetten in `.github/workflows/security.yml` zodra de site live is.
+
+## Productfeeds en "Waar te koop"
+1. Meld de site aan bij het netwerk en wacht op goedkeuring per winkel.
+2. Download de feed buiten de repository (de feed-URL bevat accountgegevens) en draai
+   `npm run feed:import -- <daka|passasports|plutosport> <bestand>`. Controleer de regels met "check".
+3. Voeg `--write` toe om `src/catalog/offers.json` bij te werken.
+4. Zet pas daarna `approvedForThisSite` op `true` in `src/lib/retailers.ts`, en werk eerst de privacyverklaring bij.
+
+Een racket wordt alleen gekoppeld bij hetzelfde merk en precies dezelfde modelnaam met modeljaar. De veldnamen van de
+parsers komen uit de feeds van jouwhockeystick.nl; controleer ze bij de eerste echte padelfeed.
