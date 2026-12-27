@@ -1,6 +1,6 @@
 /**
- * Links feed rows to catalogue rackets, only when certain: same brand and exactly the same model words,
- * including the model year, on a row that is about padel (tennis rackets share names such as "Radical Team").
+ * Links feed rows to catalogue rackets, only when certain: the same barcode, the same article code of the brand,
+ * or the same brand and exactly the same model words including the model year, on a row that is about padel (tennis rackets share names such as "Radical Team").
  * Everything doubtful is reported for a manual check and never shown on the site.
  */
 import type { Racket } from '@/catalog/schema';
@@ -36,7 +36,10 @@ export function matchRows(rows: readonly FeedRow[], rackets: readonly Racket[]):
     const brand = words(row.brand).join('');
     const sameBrand = rackets.filter((r) => words(r.brand).join('') === brand);
     if (sameBrand.length === 0) continue;
-    const found = sameBrand.filter((r) => {
+    const byCode = sameBrand.filter(
+      (r) => (r.ean !== undefined && r.ean === row.ean) || (r.articleCode !== undefined && r.articleCode === row.articleCode),
+    );
+    const found = byCode.length ? byCode : sameBrand.filter((r) => {
       const keepColours = words(r.name).some((w) => COLOURS.has(w));
       return modelKey(row.title, r.brand, keepColours) === modelKey(r.name, r.brand, keepColours);
     });

@@ -74,6 +74,9 @@ function toRacket(s: Spec): unknown {
     weightG: known({ min: s.weight[0], max: s.weight[1] }),
     listPriceEur: { status: 'confirmed', value: s.price, source: priceSource },
     model: s.model,
+    // Both stand in the address of the brand's product page.
+    ean: s.url.match(/-(\d{13})\.html$/)?.[1],
+    articleCode: s.brand === 'HEAD' ? s.url.match(/-(\d{6})$/)?.[1] : undefined,
   };
 }
 

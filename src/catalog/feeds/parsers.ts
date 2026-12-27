@@ -15,14 +15,15 @@ const unwrap = (value: string) =>
     .replace(/&amp;/g, '&')
     .trim();
 
-const tag = (block: string, name: string) => unwrap(block.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`))?.[1] ?? '');
+// The opening tag may carry attributes: TradeTracker writes <price currency="EUR">.
+const tag = (block: string, name: string) => unwrap(block.match(new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`))?.[1] ?? '');
 
 const isHttps = (url: string) => url.startsWith('https://');
 
-function row(input: Omit<FeedRow, 'ean'> & { ean: string }): FeedRow | null {
-  const { ean, ...rest } = input;
+function row(input: Omit<FeedRow, 'ean' | 'articleCode'> & { ean: string; articleCode?: string }): FeedRow | null {
+  const { ean, articleCode, ...rest } = input;
   if (!rest.title || !(rest.priceEur > 0) || !isHttps(rest.clickUrl)) return null;
-  return { ...rest, ...(/^\d{8,14}$/.test(ean) ? { ean } : {}) };
+  return { ...rest, ...(/^\d{8,14}$/.test(ean) ? { ean } : {}), ...(articleCode ? { articleCode } : {}) };
 }
 
 const compact = (rows: (FeedRow | null)[]) => rows.filter((r): r is FeedRow => r !== null);
@@ -34,6 +35,8 @@ export function parseDaisycon(xml: string): FeedRow[] {
         title: tag(block, 'title'),
         brand: tag(block, 'brand'),
         ean: tag(block, 'ean'),
+        // The manufacturer's article code, e.g. 222046 for HEAD.
+        articleCode: tag(block, 'model'),
         priceEur: Number(tag(block, 'price')),
         inStock: /^(true|yes|1)$/i.test(tag(block, 'in_stock')) || Number(tag(block, 'in_stock_amount')) > 0,
         clickUrl: tag(block, 'link'),
@@ -56,7 +59,7 @@ export function parseTradeTracker(xml: string): FeedRow[] {
         priceEur: Number(tag(block, 'price')),
         inStock: property('availability')[0] === 'in stock' && Number(property('stock')[0] ?? '0') > 0,
         clickUrl: tag(block, 'URL'),
-        context: [tag(block, 'name'), ...property('categoryPath'), tag(block, 'description')].join(' '),
+        context: [tag(block, 'name'), ...property('sport'), ...property('categoryPath'), tag(block, 'description')].join(' '),
       });
     }),
   );

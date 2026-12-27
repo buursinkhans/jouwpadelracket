@@ -21,5 +21,6 @@ en beveiligingscontrole. Er is nog geen partnerwinkel actief.
 3. Voeg `--write` toe om `src/catalog/offers.json` bij te werken.
 4. Zet pas daarna `approvedForThisSite` op `true` in `src/lib/retailers.ts`, en werk eerst de privacyverklaring bij.
 
-Een racket wordt alleen gekoppeld bij hetzelfde merk en precies dezelfde modelnaam met modeljaar. De veldnamen van de
-parsers komen uit de feeds van jouwhockeystick.nl; controleer ze bij de eerste echte padelfeed.
+Een racket wordt alleen gekoppeld op dezelfde barcode of artikelcode van het merk, of bij hetzelfde merk en precies
+dezelfde modelnaam met modeljaar. De Daisycon- en TradeTracker-parser zijn op 28-12-2026 getest op echte feeds van
+Daka en PassaHockey; de Awin-parser nog niet. De PassaHockey-feed bevat geen padel.

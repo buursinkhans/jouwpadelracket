@@ -32,6 +32,9 @@ export const racketSchema = z.object({
   weightG: property(z.object({ min: z.number().int().min(300).max(420), max: z.number().int().min(300).max(420) })),
   /** Manufacturer's recommended price in euros; shown only as "richtprijs" with source and date. */
   listPriceEur: property(z.number().positive()),
+  /** Barcode and manufacturer's article code as the brand page states them; used to link shop feeds. */
+  ean: z.string().regex(/^\d{13}$/).optional(),
+  articleCode: z.string().optional(),
   /** Shared by colour variants of one model; the advice shows each model once. */
   model: z.string().optional(),
   available: z.boolean().default(true),

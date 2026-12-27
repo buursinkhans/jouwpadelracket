@@ -3,6 +3,7 @@ export type FeedRow = {
   title: string;
   brand: string;
   ean?: string;
+  articleCode?: string;
   /** Current price incl. btw. From-prices in a feed are never read (CLAUDE.md, no discount claims). */
   priceEur: number;
   inStock: boolean;

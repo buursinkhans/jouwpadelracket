@@ -8,7 +8,7 @@ import type { FeedRow } from './types';
 // Invented feed rows in the three formats.
 const DAISYCON = `<product_info><title><![CDATA[Testmerk Testracket 2026]]></title><brand>Testmerk</brand><price>99.95</price><price_old>150</price_old>
 <in_stock>true</in_stock><link>https://example.com/c?a=1&amp;b=2</link><category>Padel</category></product_info>`;
-const TRADETRACKER = `<product ID="1"><name>Testmerk Testracket 2026</name><price>110</price><URL>https://example.com/t</URL>
+const TRADETRACKER = `<product ID="1"><name>Testmerk Testracket 2026</name><price currency="EUR">110</price><URL>https://example.com/t</URL>
 <property name="brand"><value>Testmerk</value></property><property name="categoryPath"><value>Padel > Rackets</value></property>
 <property name="availability"><value>in stock</value></property><property name="stock"><value>2</value></property></product>`;
 const AWIN = `product_name,brand_name,search_price,aw_deep_link,merchant_category\nTestmerk Testracket 2026,Testmerk,120,https://example.com/a,Padel`;
@@ -35,6 +35,13 @@ describe('matching', () => {
     const { matches, doubtful } = matchRows(rows, rackets);
     expect(matches).toHaveLength(0);
     expect(doubtful).toHaveLength(3);
+  });
+
+  it('links on barcode or article code even when the title differs', () => {
+    const coded = [fixture({ name: 'Testracket 2026', ean: '8435739405802', articleCode: '222046' })];
+    expect(matchRows([{ ...feedRow('Testracket Galan'), ean: '8435739405802' }], coded).matches).toHaveLength(1);
+    expect(matchRows([{ ...feedRow('Testracket Galan'), articleCode: '222046' }], coded).matches).toHaveLength(1);
+    expect(matchRows([{ ...feedRow('Testracket Galan'), ean: '8435739405819' }], coded).matches).toHaveLength(0);
   });
 
   it('ignores a racket of the same name for another sport', () => {
