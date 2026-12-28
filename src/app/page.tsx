@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Carousel } from '@/components/Carousel';
-import { HeroVisual } from '@/components/HeroVisual';
+import { HeroPhotos } from '@/components/HeroPhotos';
 import { RacketCard } from '@/components/RacketCard';
 import { RacketShape } from '@/components/RacketShape';
 import { getRacket, RACKETS } from '@/catalog/rackets';
@@ -41,7 +41,7 @@ export default function HomePage() {
               <Link href="/rackets" className="btn border border-rand bg-white">Bekijk {RACKETS.length} rackets</Link>
             </div>
           </div>
-          <HeroVisual />
+          <HeroPhotos />
         </div>
       </div>
 
