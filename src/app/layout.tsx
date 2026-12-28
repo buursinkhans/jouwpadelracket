@@ -29,7 +29,6 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <a href="#inhoud" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-inkt focus:px-5 focus:py-3 focus:text-sm focus:text-white">
           Direct naar de inhoud
         </a>
-        <p className="bg-inkt px-4 py-2 text-center text-xs text-white/85">Vergoedingen tellen niet mee in het advies</p>
         <header className="sticky top-0 z-40 border-b border-rand bg-white/95 backdrop-blur-md">
           <nav className="wrap flex flex-wrap items-center gap-x-5 gap-y-1 py-2.5" aria-label="Hoofdmenu">
             <Link href="/" className="mr-auto flex items-center gap-2 font-heading text-lg font-extrabold tracking-tight">
