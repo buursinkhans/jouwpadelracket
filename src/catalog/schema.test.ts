@@ -21,10 +21,11 @@ describe('catalogue', () => {
 
 describe('seed data', () => {
   it('has a brand-website source with a date for every confirmed value', () => {
-    expect(RACKETS.length).toBeGreaterThanOrEqual(28);
+    expect(RACKETS.length).toBeGreaterThanOrEqual(64);
     for (const r of RACKETS) {
-      expect(r.shape.status).toBe('confirmed');
-      if (r.shape.status === 'confirmed') expect(r.shape.source.kind).toBe('brand-website');
+      for (const p of [r.modelYear, r.shape, r.balance, r.weightG, r.listPriceEur]) {
+        if (p.status === 'confirmed') expect(p.source.kind).toBe('brand-website');
+      }
     }
   });
 });
