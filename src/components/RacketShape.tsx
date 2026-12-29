@@ -16,10 +16,13 @@ export function RacketShape({ shape, className }: { shape: keyof typeof HEADS | 
   return (
     <svg viewBox="0 0 100 140" className={className} aria-hidden="true" focusable="false">
       <rect x="43" y="88" width="14" height="44" rx="5" className="fill-inkt" />
-      <path d={HEADS[shape ?? 'druppel']} className="fill-white stroke-court" strokeWidth="7" />
-      {HOLES.map(([cx, cy]) => (
-        <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="3" className="fill-rand" />
-      ))}
+      <path d={HEADS[shape ?? 'druppel']} className="fill-white stroke-court" strokeWidth="7" strokeDasharray={shape ? undefined : '10 7'} />
+      {/* An unknown shape must not look like a confirmed one: dashed, with a question mark. */}
+      {shape ? (
+        HOLES.map(([cx, cy]) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="3" className="fill-rand" />)
+      ) : (
+        <text x="50" y="66" textAnchor="middle" fontSize="44" fontWeight="700" className="fill-court">?</text>
+      )}
     </svg>
   );
 }

@@ -10,13 +10,18 @@ export const metadata = pageMetadata({
   path: '/rackets',
 });
 
-const TITLES = { rond: 'Ronde rackets', druppel: 'Druppelvormige rackets', diamant: 'Diamantvormige rackets' } as const;
+const TITLES = {
+  rond: 'Ronde rackets',
+  druppel: 'Druppelvormige rackets',
+  diamant: 'Diamantvormige rackets',
+  overig: 'Andere of niet opgegeven vorm',
+} as const;
 const price = (r: Racket) => (r.listPriceEur.status === 'confirmed' ? r.listPriceEur.value : Number.MAX_SAFE_INTEGER);
 
 export default function RacketsPage() {
-  const groups = SHAPES.map((shape) => ({
+  const groups = [...SHAPES, 'overig' as const].map((shape) => ({
     shape,
-    rackets: RACKETS.filter((r) => r.shape.status === 'confirmed' && r.shape.value === shape).sort((a, b) => price(a) - price(b)),
+    rackets: RACKETS.filter((r) => (r.shape.status === 'confirmed' ? r.shape.value : 'overig') === shape).sort((a, b) => price(a) - price(b)),
   })).filter((g) => g.rackets.length > 0);
   return (
     <>
